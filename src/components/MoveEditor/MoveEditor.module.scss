@@ -1,0 +1,168 @@
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(7, 1fr);
+  aspect-ratio: 1;
+  border: 1px solid #000;
+}
+
+.cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0.5px solid #0004;
+  background: #3a3a3a;
+  cursor: pointer;
+
+  &.ray {
+    background: #454545;
+  }
+
+  &.center {
+    background: var(--color-dark);
+    cursor: default;
+    font-size: 1.4rem;
+  }
+
+  &.selected {
+    box-shadow: inset 0 0 0 3px var(--color-select);
+  }
+}
+
+.glyph {
+  user-select: none;
+}
+
+.mark {
+  position: relative;
+  width: 60%;
+  height: 60%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  // Move = filled dot.
+  &.move::before {
+    content: '';
+    position: absolute;
+    width: 45%;
+    height: 45%;
+    border-radius: 50%;
+    background: var(--color-highlight-move);
+  }
+
+  // Capture = ring.
+  &.capture::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px solid var(--color-highlight-capture);
+  }
+}
+
+.badge,
+.badgeFirst,
+.badgeExtend {
+  position: absolute;
+  font-size: 0.6rem;
+  font-style: normal;
+  font-weight: 700;
+  color: #fff;
+  z-index: 1;
+}
+
+.badge {
+  top: -2px;
+  left: -2px;
+}
+
+.badgeFirst {
+  top: -2px;
+  right: -2px;
+  color: #e8c96a;
+}
+
+.badgeExtend {
+  bottom: -4px;
+  right: -2px;
+  font-size: 0.8rem;
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.6rem;
+  border: 1px solid #2c2c2c;
+  border-radius: 4px;
+  background: #202020;
+}
+
+.detailHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #ccc;
+}
+
+.remove {
+  padding: 0.2rem 0.5rem;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background: #2a2a2a;
+  color: #d66;
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.radio,
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: #bbb;
+}
+
+.check.disabled {
+  opacity: 0.5;
+}
+
+.empty {
+  margin: 0;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: #777;
+}
+
+.warning {
+  margin: 0;
+  padding: 0.5rem;
+  border-radius: 4px;
+  background: #3a2e10;
+  color: #e8c96a;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}

@@ -1,0 +1,17 @@
+.handle {
+  flex: 0 0 auto;
+  width: 1.4rem;
+  height: 1.8rem;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background: #2a2a2a;
+  color: #999;
+  cursor: grab;
+  font-size: 0.9rem;
+  line-height: 1;
+  touch-action: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+}

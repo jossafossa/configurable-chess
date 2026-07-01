@@ -1,0 +1,97 @@
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.palette {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.playerRow {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+
+.swatch {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 3px;
+  border: 1px solid #000;
+}
+
+.chip {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background: #2a2a2a;
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 1;
+
+  &.active {
+    border-color: var(--color-select);
+    box-shadow: 0 0 0 1px var(--color-select);
+  }
+}
+
+.eraser {
+  align-self: flex-start;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background: #2a2a2a;
+  color: #ccc;
+  cursor: pointer;
+
+  &.active {
+    border-color: var(--color-select);
+    color: #fff;
+  }
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.grid {
+  display: grid;
+  aspect-ratio: var(--aspect);
+  width: min(100%, calc((100vh - 16rem) * var(--aspect)));
+  border: 1px solid #000;
+  touch-action: none;
+}
+
+.cell {
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  background: var(--color-dark);
+
+  &.light {
+    background: var(--color-light);
+  }
+
+  &.void {
+    background: var(--color-void);
+    cursor: default;
+  }
+}
+
+.piece {
+  font-size: 72cqmin;
+  line-height: 1;
+  user-select: none;
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.6);
+}

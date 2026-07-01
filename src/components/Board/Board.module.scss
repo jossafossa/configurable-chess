@@ -1,0 +1,63 @@
+.wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.board {
+  display: grid;
+  aspect-ratio: var(--aspect);
+  // Largest size that fits the stage on whichever axis binds, keeping aspect.
+  width: min(100cqw, calc(100cqh * var(--aspect)));
+  max-height: 100cqh;
+  border: 2px solid #000;
+}
+
+.square {
+  container-type: size;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.light {
+  background: var(--color-light);
+}
+
+.dark {
+  background: var(--color-dark);
+}
+
+.void {
+  background: var(--color-void);
+  cursor: default;
+}
+
+.selected {
+  box-shadow: inset 0 0 0 4px var(--color-select);
+}
+
+.moveTarget::after {
+  content: '';
+  position: absolute;
+  width: 28%;
+  height: 28%;
+  border-radius: 50%;
+  background: var(--color-highlight-move);
+}
+
+.captureTarget {
+  box-shadow: inset 0 0 0 5px var(--color-highlight-capture);
+}
+
+.piece {
+  // Scale with the square (container-query min side), so pieces track the viewport.
+  font-size: 72cqmin;
+  user-select: none;
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.6);
+}
